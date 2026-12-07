@@ -123,7 +123,7 @@ function lbl(v){btn.setAttribute('aria-pressed',v);btn.innerHTML=v?'&#9834; Mati
 function ramp(to,ms,done){clearInterval(fade);var from=a.volume,t0=Date.now();fade=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k>=1){clearInterval(fade);if(done)done()}},50)}
 btn.addEventListener('click',function(){
 if(!on){try{a.volume=0}catch(e){}var r=a.play();
-if(r&&r.then)r.then(function(){on=true;lbl(true);ramp(.55,3000)}).catch(function(){btn.textContent='Musik tidak tersedia'});else{on=true;lbl(true)}}
+if(r&&r.then)r.then(function(){on=true;lbl(true);ramp(.55,3000)}).catch(function(){if(a.error){btn.textContent='Musik tidak tersedia'}else{lbl(false)}});else{on=true;lbl(true)}}
 else{on=false;lbl(false);ramp(0,900,function(){a.pause()})}
 });
 a.addEventListener('error',function(){on=false;btn.textContent='Musik tidak tersedia'});
